@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiell Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f24;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #14213d;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px;
+      width: 100%;
+      border: none;
+      background: #fca311;
+      color: black;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .result {
+      margin-top: 20px;
+      background: #1e2a47;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Kiell Checker</h2>
+  <input type="text" id="inputText" placeholder="Masukkan ID atau teks">
+  <button onclick="check()">Check</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function check() {
+  const val = document.getElementById("inputText").value.trim();
+  const resultEl = document.getElementById("result");
+
+  if(val === "") {
+    resultEl.innerText = "Masukkan sesuatu dulu!";
+    return;
+  }
+  
+  // Simulasi hasil
+  resultEl.innerHTML = `
+    🔍 Hasil Kiell untuk: <b>${val}</b><br>
+    Status: <span style="color:#fca311;">OK</span><br>
+    Valid: <b>✔</b> Tanpa Login<br>
+    Limit: <b>✔</b> Bebas Tanpa Batas<br>
+    Notes: Ini cuma simulasi
+  `;
+}
+</script>
+
+</body>
+</html>
